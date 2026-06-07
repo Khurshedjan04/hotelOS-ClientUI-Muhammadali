@@ -20,7 +20,7 @@ export default function CountdownTimer({ expiresAt, onExpired }: { expiresAt: st
   const urgent = secs < 120;
 
   return (
-    <span className={`font-mono font-bold tabular-nums ${urgent ? "text-red-600" : "text-amber-700"}`}>
+    <span className={`font-mono font-bold tabular-nums ${urgent ? "text-red-600" : "text-[var(--navy)]"}`}>
       {m}:{String(s).padStart(2, "0")}
     </span>
   );

@@ -1,5 +1,5 @@
 // const BASE = process.env.NEXT_PUBLIC_API_BASE ?? "http://localhost:5000";
-const BASE = "https://hotelos-gateway.azurewebsites.net"
+const BASE = "https://hotelos-muxammadali-gateway.azurewebsites.net"
 
 function token(): string | null {
   if (typeof window === "undefined") return null;

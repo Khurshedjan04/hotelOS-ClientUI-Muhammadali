@@ -11,12 +11,12 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
-  const pathname   = usePathname();
-  const router     = useRouter();
-  const user       = useAuthStore((s) => s.user);
-  const clearUser  = useAuthStore((s) => s.clearUser);
-  const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const pathname  = usePathname();
+  const router    = useRouter();
+  const user      = useAuthStore((s) => s.user);
+  const clearUser = useAuthStore((s) => s.clearUser);
+  const [scrolled,  setScrolled]  = useState(false);
+  const [menuOpen,  setMenuOpen]  = useState(false);
 
   const isHome = pathname === "/";
 
@@ -29,81 +29,121 @@ export default function Navbar() {
 
   const logout = () => { clearUser(); router.push("/"); };
 
-  const navCls = scrolled
-    ? "bg-white shadow-sm border-b border-[var(--border)]"
-    : "bg-transparent";
-
-  const textCls = scrolled || !isHome ? "text-[var(--text-1)]" : "text-white";
+  const isDark = !scrolled && isHome;
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${navCls}`}>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        isDark
+          ? "bg-transparent"
+          : "bg-white/97 backdrop-blur-md border-b border-[var(--border)] shadow-[0_1px_0_var(--border)]"
+      }`}
+    >
       <div className="container mx-auto max-w-[1200px] px-6">
         <div className="flex h-[72px] items-center justify-between">
 
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 shrink-0">
-            <div className="w-9 h-9 rounded-[10px] bg-[var(--gold)] flex items-center justify-center shadow-sm">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0">
+            <div
+              className="w-8 h-8 flex items-center justify-center"
+              style={{
+                background: isDark ? "rgba(255,255,255,0.15)" : "var(--navy)",
+                borderRadius: "var(--radius-sm)",
+              }}
+            >
               <span className="text-white font-bold text-base" style={{ fontFamily: "Georgia, serif" }}>G</span>
             </div>
             <div className="leading-none">
-              <span className={`font-bold tracking-tight text-[17px] serif ${scrolled || !isHome ? "text-[var(--text-1)]" : "text-white"}`}
-                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
+              <span
+                className={`font-bold tracking-tight text-[17px] ${isDark ? "text-white" : "text-[var(--navy)]"}`}
+                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              >
                 GrandStay
               </span>
-              <p className={`text-[10px] tracking-widest uppercase ${scrolled || !isHome ? "text-[var(--text-3)]" : "text-white/60"}`}>
+              <p className={`text-[9px] tracking-[0.2em] uppercase mt-px ${isDark ? "text-white/50" : "text-[var(--text-3)]"}`}>
                 Hotel & Suites
               </p>
             </div>
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1">
-            {NAV_LINKS.map((l) => (
-              <Link key={l.href} href={l.href}
-                className={`px-4 py-2 text-sm font-medium rounded-full transition-colors ${
-                  pathname.startsWith(l.href)
-                    ? "bg-[var(--gold-pale)] text-[var(--gold)]"
-                    : `hover:bg-black/5 ${textCls}`
-                }`}>
-                {l.label}
-              </Link>
-            ))}
+          <nav className="hidden md:flex items-center gap-5">
+            {NAV_LINKS.map((l) => {
+              const active = pathname.startsWith(l.href);
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className={`text-sm font-medium transition-all pb-0.5 border-b-2 ${
+                    active
+                      ? isDark
+                        ? "text-white border-white/60"
+                        : "text-[var(--navy)] border-[var(--navy)]"
+                      : isDark
+                        ? "text-white/65 border-transparent hover:text-white hover:border-white/30"
+                        : "text-[var(--text-2)] border-transparent hover:text-[var(--navy)] hover:border-[var(--navy)]"
+                  }`}
+                >
+                  {l.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Right actions */}
           <div className="hidden md:flex items-center gap-3">
             {user ? (
               <>
-                <Link href="/dashboard"
-                  className={`text-sm font-medium transition-colors hover:text-[var(--gold)] ${textCls}`}>
+                <Link
+                  href="/dashboard"
+                  className={`text-sm font-medium transition-colors ${
+                    isDark ? "text-white/70 hover:text-white" : "text-[var(--text-2)] hover:text-[var(--navy)]"
+                  }`}
+                >
                   My Account
                 </Link>
-                <button onClick={logout}
-                  className={`text-sm transition-colors hover:text-red-500 ${textCls}`}>
+                <button
+                  onClick={logout}
+                  className={`text-sm transition-colors ${
+                    isDark ? "text-white/50 hover:text-red-300" : "text-[var(--text-3)] hover:text-red-500"
+                  }`}
+                >
                   Sign out
                 </button>
               </>
             ) : (
               <>
-                <Link href="/auth/login"
-                  className={`text-sm font-medium transition-colors hover:text-[var(--gold)] ${textCls}`}>
+                <Link
+                  href="/auth/login"
+                  className={`text-sm font-medium transition-colors ${
+                    isDark ? "text-white/70 hover:text-white" : "text-[var(--text-2)] hover:text-[var(--navy)]"
+                  }`}
+                >
                   Sign in
                 </Link>
-                <Link href="/rooms" className="btn btn-primary text-sm px-5 py-2.5">
+                <Link href="/rooms" className="btn btn-primary text-sm !py-2 !px-5">
                   Book Now
                 </Link>
               </>
             )}
           </div>
 
-          {/* Mobile menu button */}
+          {/* Mobile hamburger */}
           <button
-            className="md:hidden flex flex-col gap-[5px] p-2"
+            className="md:hidden p-2 flex flex-col gap-[5px]"
             onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu">
-            <span className={`w-6 h-0.5 transition-all ${scrolled || !isHome ? "bg-[var(--text-1)]" : "bg-white"} ${menuOpen ? "rotate-45 translate-y-[7px]" : ""}`} />
-            <span className={`w-6 h-0.5 transition-all ${scrolled || !isHome ? "bg-[var(--text-1)]" : "bg-white"} ${menuOpen ? "opacity-0" : ""}`} />
-            <span className={`w-6 h-0.5 transition-all ${scrolled || !isHome ? "bg-[var(--text-1)]" : "bg-white"} ${menuOpen ? "-rotate-45 -translate-y-[7px]" : ""}`} />
+            aria-label="Toggle menu"
+          >
+            {[
+              menuOpen ? "rotate-45 translate-y-[7px]" : "",
+              menuOpen ? "opacity-0" : "",
+              menuOpen ? "-rotate-45 -translate-y-[7px]" : "",
+            ].map((cls, i) => (
+              <span
+                key={i}
+                className={`w-5 h-0.5 transition-all ${isDark ? "bg-white" : "bg-[var(--text-1)]"} ${cls}`}
+              />
+            ))}
           </button>
         </div>
       </div>
@@ -112,25 +152,31 @@ export default function Navbar() {
       {menuOpen && (
         <div className="md:hidden bg-white border-b border-[var(--border)] px-6 pb-6 pt-2 shadow-lg">
           {NAV_LINKS.map((l) => (
-            <Link key={l.href} href={l.href}
+            <Link
+              key={l.href}
+              href={l.href}
               onClick={() => setMenuOpen(false)}
-              className="block py-3 text-[var(--text-1)] font-medium border-b border-[var(--border-soft)] last:border-0">
+              className="block py-3 text-[var(--text-1)] font-medium border-b border-[var(--border-soft)] last:border-0 hover:text-[var(--navy)] transition-colors"
+            >
               {l.label}
             </Link>
           ))}
           <div className="flex gap-3 mt-4">
             {user ? (
               <>
-                <Link href="/dashboard" onClick={() => setMenuOpen(false)}
-                  className="btn btn-outline text-sm flex-1">My Account</Link>
+                <Link href="/dashboard" onClick={() => setMenuOpen(false)} className="btn btn-outline text-sm flex-1">
+                  My Account
+                </Link>
                 <button onClick={logout} className="btn btn-ghost text-sm flex-1">Sign out</button>
               </>
             ) : (
               <>
-                <Link href="/auth/login" onClick={() => setMenuOpen(false)}
-                  className="btn btn-outline text-sm flex-1">Sign in</Link>
-                <Link href="/rooms" onClick={() => setMenuOpen(false)}
-                  className="btn btn-primary text-sm flex-1">Book Now</Link>
+                <Link href="/auth/login" onClick={() => setMenuOpen(false)} className="btn btn-outline text-sm flex-1">
+                  Sign in
+                </Link>
+                <Link href="/rooms" onClick={() => setMenuOpen(false)} className="btn btn-primary text-sm flex-1">
+                  Book Now
+                </Link>
               </>
             )}
           </div>

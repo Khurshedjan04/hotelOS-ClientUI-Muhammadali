@@ -9,22 +9,22 @@ import toast from "react-hot-toast";
 
 const ROOM_PHOTOS: Record<string, string[]> = {
   Standard: [
-    "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&h=500&fit=crop&auto=format&q=80",
-    "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&h=500&fit=crop&auto=format&q=80",
-    "https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800&h=500&fit=crop&auto=format&q=80",
+    "https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=800&h=500&fit=crop&auto=format&q=80",
+    "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=800&h=500&fit=crop&auto=format&q=80",
+    "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&h=500&fit=crop&auto=format&q=80",
   ],
   Deluxe: [
-    "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&h=500&fit=crop&auto=format&q=80",
-    "https://images.unsplash.com/photo-1560347876-aeef00ee58a1?w=800&h=500&fit=crop&auto=format&q=80",
-    "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&h=500&fit=crop&auto=format&q=80",
+    "https://images.unsplash.com/photo-1513694203232-719a6e54dc1b?w=800&h=500&fit=crop&auto=format&q=80",
+    "https://images.unsplash.com/photo-1524069290529-e0de3bc17fe2?w=800&h=500&fit=crop&auto=format&q=80",
+    "https://images.unsplash.com/photo-1555854282-f1b79bf7e703?w=800&h=500&fit=crop&auto=format&q=80",
   ],
   FamilySuite: [
-    "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&h=500&fit=crop&auto=format&q=80",
-    "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&h=500&fit=crop&auto=format&q=80",
+    "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800&h=500&fit=crop&auto=format&q=80",
+    "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&h=500&fit=crop&auto=format&q=80",
   ],
   BusinessSuite: [
-    "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&h=500&fit=crop&auto=format&q=80",
-    "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&h=500&fit=crop&auto=format&q=80",
+    "https://images.unsplash.com/photo-1534438327078-a8ecc0e2a537?w=800&h=500&fit=crop&auto=format&q=80",
+    "https://images.unsplash.com/photo-1561049933-c8fbef47b329?w=800&h=500&fit=crop&auto=format&q=80",
   ],
 };
 
@@ -48,8 +48,8 @@ interface Props {
 }
 
 export default function RoomCard({ room, nights = 1, featured = false }: Props) {
-  const router  = useRouter();
-  const user    = useAuthStore((s) => s.user);
+  const router = useRouter();
+  const user   = useAuthStore((s) => s.user);
   const { checkIn, checkOut } = useRoomStore();
 
   const total     = (room.pricePerNight * nights).toFixed(0);
@@ -77,12 +77,18 @@ export default function RoomCard({ room, nights = 1, featured = false }: Props) 
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         <div className="absolute top-3 left-3">
-          <span className="badge bg-white/92 text-[var(--text-1)] text-[11px] shadow-sm backdrop-blur-sm">
+          <span
+            className="badge bg-white/92 text-[var(--text-1)] text-[11px] shadow-sm backdrop-blur-sm"
+            style={{ borderRadius: "var(--radius-sm)" }}
+          >
             {room.style.replace(/([A-Z])/g, " $1").trim()}
           </span>
         </div>
         <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-          <span className="badge bg-[var(--gold)] text-white text-[11px]">
+          <span
+            className="badge bg-[var(--navy)] text-white text-[11px]"
+            style={{ borderRadius: "var(--radius-sm)" }}
+          >
             ${room.pricePerNight}/night
           </span>
         </div>
@@ -93,7 +99,8 @@ export default function RoomCard({ room, nights = 1, featured = false }: Props) 
         <div>
           <div className="flex items-start justify-between mb-2">
             <div>
-              <h3 className={`font-semibold text-[var(--text-1)] ${featured ? "text-xl serif" : "text-base"}`}>
+              <h3 className={`font-semibold text-[var(--text-1)] ${featured ? "text-xl serif" : "text-base"}`}
+                style={featured ? { fontFamily: "var(--font-playfair), Georgia, serif" } : {}}>
                 Room {room.roomNumber}
               </h3>
               <p className="text-xs text-[var(--text-3)] mt-0.5">
@@ -115,7 +122,11 @@ export default function RoomCard({ room, nights = 1, featured = false }: Props) 
 
           <div className="flex flex-wrap gap-1.5 mb-4">
             {amenities.map((a) => (
-              <span key={a} className="text-[11px] px-2 py-0.5 rounded-full bg-[var(--bg-alt)] text-[var(--text-2)]">
+              <span
+                key={a}
+                className="text-[11px] px-2 py-0.5 bg-[var(--navy-pale)] text-[var(--navy)]"
+                style={{ borderRadius: "var(--radius-sm)" }}
+              >
                 {a}
               </span>
             ))}
@@ -130,12 +141,10 @@ export default function RoomCard({ room, nights = 1, featured = false }: Props) 
         </div>
 
         <div className="flex gap-2 mt-auto pt-2">
-          <Link href={`/rooms/${room.id}`}
-            className="btn btn-outline text-sm flex-1 !py-2">
+          <Link href={`/rooms/${room.id}`} className="btn btn-outline text-sm flex-1 !py-2">
             Details
           </Link>
-          <button onClick={handleBook}
-            className="btn btn-primary text-sm flex-1 !py-2">
+          <button onClick={handleBook} className="btn btn-primary text-sm flex-1 !py-2">
             Reserve
           </button>
         </div>

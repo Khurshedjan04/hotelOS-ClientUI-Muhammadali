@@ -4,13 +4,18 @@ import Link from "next/link";
 
 function TeamCard({ name, role, bio }: { name: string; role: string; bio: string }) {
   return (
-    <div className="bg-white border border-[var(--border)] rounded-2xl p-6 text-center hover:border-[var(--gold)] hover:shadow-md transition-all">
-      <div className="w-20 h-20 rounded-full mx-auto mb-4 flex items-center justify-center text-2xl font-bold text-amber-900"
-        style={{ background: "linear-gradient(135deg, #fef3c7, #fde68a)" }}>
+    <div
+      className="bg-white border border-[var(--border)] p-6 text-center hover:border-[var(--navy)] hover:shadow-md transition-all"
+      style={{ borderRadius: "var(--radius-lg)" }}
+    >
+      <div
+        className="w-16 h-16 mx-auto mb-4 flex items-center justify-center text-xl font-bold text-white"
+        style={{ background: "var(--navy)", borderRadius: "var(--radius-md)" }}
+      >
         {name.split(" ").map((n) => n[0]).join("")}
       </div>
       <h3 className="font-semibold text-[var(--text-1)]">{name}</h3>
-      <p className="text-[var(--gold)] text-xs font-medium tracking-wide uppercase mt-0.5 mb-3">{role}</p>
+      <p className="text-[var(--gold)] text-xs font-semibold tracking-widest uppercase mt-0.5 mb-3">{role}</p>
       <p className="text-sm text-[var(--text-2)] leading-relaxed">{bio}</p>
     </div>
   );
@@ -20,11 +25,11 @@ function TimelineItem({ year, title, desc }: { year: string; title: string; desc
   return (
     <div className="flex gap-5">
       <div className="flex flex-col items-center">
-        <div className="w-3 h-3 rounded-full bg-[var(--gold)] mt-1 shrink-0" />
+        <div className="w-3 h-3 rounded-sm bg-[var(--navy)] mt-1 shrink-0" />
         <div className="w-px flex-1 bg-[var(--border)] mt-2" />
       </div>
       <div className="pb-8">
-        <span className="text-xs font-semibold text-[var(--gold)] tracking-widest">{year}</span>
+        <span className="text-xs font-bold text-[var(--gold)] tracking-widest uppercase">{year}</span>
         <h3 className="font-semibold text-[var(--text-1)] mt-1">{title}</h3>
         <p className="text-sm text-[var(--text-2)] leading-relaxed mt-1">{desc}</p>
       </div>
@@ -39,26 +44,43 @@ export default function AboutPage() {
 
       {/* Hero */}
       <div className="relative pt-[72px] overflow-hidden">
-        <div className="h-[340px] relative flex items-end"
-          style={{ background: "linear-gradient(135deg, #1a1714 0%, #3d2d20 50%, #2a2010 100%)" }}>
-          <div className="absolute inset-0 opacity-[0.05]"
-            style={{ backgroundImage: "repeating-linear-gradient(45deg,rgba(255,255,255,.3) 0,rgba(255,255,255,.3) 1px,transparent 0,transparent 50%)", backgroundSize: "20px 20px" }} />
+        <div
+          className="h-[320px] relative flex items-end"
+          style={{ background: "linear-gradient(135deg, #0f2247 0%, #1e3c72 50%, #2d5499 100%)" }}
+        >
+          <div
+            className="absolute inset-0 opacity-[0.04]"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)",
+              backgroundSize: "50px 50px",
+            }}
+          />
           <div className="container max-w-[1200px] mx-auto px-6 pb-12 relative">
             <div className="flex items-center gap-2 mb-3 text-white/40 text-sm">
-              <Link href="/" className="hover:text-white/70">Home</Link>
+              <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
               <span>›</span>
               <span className="text-white/70">About</span>
             </div>
-            <h1 className="serif text-4xl text-white font-light"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-8 h-px bg-[var(--gold-mid)]" />
+              <span className="text-[var(--gold-mid)] text-[11px] font-bold tracking-[0.25em] uppercase">Est. 1987</span>
+            </div>
+            <h1
+              className="serif text-4xl text-white font-light"
+              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            >
               Our Story
             </h1>
           </div>
         </div>
 
-        {/* Offset card */}
+        {/* Stats offset card */}
         <div className="container max-w-[1200px] mx-auto px-6 -mt-6 relative z-10">
-          <div className="bg-white border border-[var(--border)] rounded-2xl p-6 sm:p-8 shadow-lg grid grid-cols-2 sm:grid-cols-4 gap-6">
+          <div
+            className="bg-white border border-[var(--border)] p-6 sm:p-8 shadow-lg grid grid-cols-2 sm:grid-cols-4 gap-6"
+            style={{ borderRadius: "var(--radius-lg)" }}
+          >
             {[
               { n: "1987", l: "Year Founded" },
               { n: "150+", l: "Luxury Rooms" },
@@ -66,8 +88,12 @@ export default function AboutPage() {
               { n: "30+",  l: "Awards Won" },
             ].map((s) => (
               <div key={s.l} className="text-center">
-                <p className="text-2xl font-bold text-[var(--gold)] serif"
-                  style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>{s.n}</p>
+                <p
+                  className="text-2xl font-bold text-[var(--navy)] serif"
+                  style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+                >
+                  {s.n}
+                </p>
                 <p className="text-sm text-[var(--text-2)] mt-0.5">{s.l}</p>
               </div>
             ))}
@@ -80,9 +106,11 @@ export default function AboutPage() {
         <div className="container max-w-[1200px] mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <p className="text-[var(--gold)] text-xs font-semibold tracking-[0.2em] uppercase mb-3">Est. 1987</p>
-              <h2 className="serif text-3xl text-[var(--text-1)] mb-4"
-                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
+              <span className="overline overline-gold mb-2">Est. 1987</span>
+              <h2
+                className="serif text-3xl text-[var(--text-1)] mb-4"
+                style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+              >
                 A Legacy of Luxury
               </h2>
               <div className="divider" />
@@ -97,7 +125,6 @@ export default function AboutPage() {
               </p>
             </div>
 
-            {/* Timeline */}
             <div className="pl-4">
               <h3 className="font-semibold text-[var(--text-1)] mb-6">Our Journey</h3>
               <TimelineItem year="1987" title="The Beginning"
@@ -119,20 +146,33 @@ export default function AboutPage() {
       <section className="section-sm" style={{ background: "var(--bg-alt)" }}>
         <div className="container max-w-[1200px] mx-auto px-6">
           <div className="text-center mb-10">
-            <h2 className="serif text-2xl sm:text-3xl text-[var(--text-1)]"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
+            <span className="overline overline-gold mb-2">What We Stand For</span>
+            <h2
+              className="serif text-2xl sm:text-3xl text-[var(--text-1)] mt-2"
+              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            >
               Our Values
             </h2>
+            <div className="divider divider-center mt-4" />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              { icon: "🤝", title: "Genuine Warmth",   desc: "We treat every guest as we would a cherished friend — with care, honesty, and personal attention." },
+              { icon: "🤝", title: "Genuine Warmth",        desc: "We treat every guest as we would a cherished friend — with care, honesty, and personal attention." },
               { icon: "💎", title: "Uncompromising Quality", desc: "From Egyptian cotton linens to freshly ground coffee — we never compromise on quality." },
-              { icon: "🌱", title: "Sustainability",   desc: "Committed to eco-friendly practices: solar energy, local sourcing, zero single-use plastics." },
-              { icon: "✨", title: "Timeless Elegance", desc: "Our aesthetic is timeless, not trendy — classic luxury that endures beyond any season." },
+              { icon: "🌱", title: "Sustainability",         desc: "Committed to eco-friendly practices: solar energy, local sourcing, zero single-use plastics." },
+              { icon: "✨", title: "Timeless Elegance",      desc: "Our aesthetic is timeless, not trendy — classic luxury that endures beyond any season." },
             ].map((v) => (
-              <div key={v.title} className="bg-white rounded-2xl border border-[var(--border)] p-6">
-                <div className="text-3xl mb-4">{v.icon}</div>
+              <div
+                key={v.title}
+                className="bg-white border border-[var(--border)] p-6 hover:border-[var(--navy)] transition-colors"
+                style={{ borderRadius: "var(--radius-lg)" }}
+              >
+                <div
+                  className="w-10 h-10 flex items-center justify-center text-xl mb-4"
+                  style={{ background: "var(--navy-pale)", borderRadius: "var(--radius-sm)" }}
+                >
+                  {v.icon}
+                </div>
                 <h3 className="font-semibold text-[var(--text-1)] mb-2">{v.title}</h3>
                 <p className="text-sm text-[var(--text-2)] leading-relaxed">{v.desc}</p>
               </div>
@@ -145,9 +185,11 @@ export default function AboutPage() {
       <section className="section">
         <div className="container max-w-[1200px] mx-auto px-6">
           <div className="text-center mb-10">
-            <p className="text-[var(--gold)] text-xs font-semibold tracking-[0.2em] uppercase mb-3">Leadership</p>
-            <h2 className="serif text-3xl text-[var(--text-1)]"
-              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
+            <span className="overline overline-gold mb-2">Leadership</span>
+            <h2
+              className="serif text-3xl text-[var(--text-1)] mt-2"
+              style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+            >
               Meet Our Team
             </h2>
             <div className="divider divider-center mt-4" />
@@ -166,16 +208,21 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="section-sm" style={{ background: "var(--gold-dark)" }}>
+      <section
+        className="section-sm"
+        style={{ background: "linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%)" }}
+      >
         <div className="container max-w-[1200px] mx-auto px-6 text-center">
-          <h2 className="serif text-2xl sm:text-3xl text-white mb-4"
-            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
+          <h2
+            className="serif text-2xl sm:text-3xl text-white mb-4"
+            style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
+          >
             Ready to Experience GrandStay?
           </h2>
-          <p className="text-white/60 mb-6 max-w-md mx-auto">
+          <p className="text-white/55 mb-6 max-w-md mx-auto">
             Join thousands of guests who have made GrandStay their home away from home.
           </p>
-          <Link href="/rooms" className="btn bg-white text-[var(--gold-dark)] hover:bg-[var(--gold-pale)] font-semibold !px-8 !py-3">
+          <Link href="/rooms" className="btn btn-gold !px-8 !py-3">
             Browse Rooms
           </Link>
         </div>

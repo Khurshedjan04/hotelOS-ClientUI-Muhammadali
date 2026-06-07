@@ -21,19 +21,13 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     if (!user) return;
     let mounted = true;
 
-    // ── Polling fallback ───────────────────────────────────────
-    const pollTimer = setInterval(() => {
-      fetchMyBookings(user.id);
-    }, POLL_INTERVAL_MS);
+    const pollTimer = setInterval(() => { fetchMyBookings(user.id); }, POLL_INTERVAL_MS);
 
     const onVisible = () => {
-      if (document.visibilityState === "visible") {
-        fetchMyBookings(user.id);
-      }
+      if (document.visibilityState === "visible") fetchMyBookings(user.id);
     };
     document.addEventListener("visibilitychange", onVisible);
 
-    // ── SignalR ────────────────────────────────────────────────
     const setup = async (attempt = 0) => {
       if (!mounted) return;
       try {
@@ -49,9 +43,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
           if (id && st) updateRoom(id, st);
         });
 
-        c.on("ReservationCreated", () => {
-          fetchMyBookings(user.id);
-        });
+        c.on("ReservationCreated", () => { fetchMyBookings(user.id); });
 
         c.on("ReservationExpired", (d: { BookingId?: string; bookingId?: string }) => {
           const bid = d.BookingId ?? d.bookingId ?? "";
@@ -70,7 +62,6 @@ export default function Providers({ children }: { children: React.ReactNode }) {
         });
 
         c.onreconnected(async () => {
-          // Re-join channels — SignalR drops group membership on reconnect
           await joinChannel("rooms").catch(() => {});
           await joinChannel(`user:${user.id}`).catch(() => {});
           fetchMyBookings(user.id);
@@ -99,8 +90,13 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       <Toaster
         position="top-right"
         toastOptions={{
-          style: { background: "#1c1917", color: "#fafaf9", border: "1px solid #44403c" },
-          success: { iconTheme: { primary: "#d97706", secondary: "#1c1917" } },
+          style: {
+            background: "var(--navy-dark)",
+            color: "#f5f8fc",
+            border: "1px solid rgba(255,255,255,0.1)",
+            borderRadius: "var(--radius-md)",
+          },
+          success: { iconTheme: { primary: "var(--gold-mid)", secondary: "var(--navy-dark)" } },
           error:   { iconTheme: { primary: "#dc2626", secondary: "#fff" } },
         }}
       />
